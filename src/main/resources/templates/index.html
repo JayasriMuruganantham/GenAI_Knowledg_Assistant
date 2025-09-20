@@ -1,10 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Knowledge Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        input[type="text"] { width: 400px; padding: 8px; margin-right: 10px; }
+        button { padding: 8px 15px; }
+        .result { margin-top: 20px; }
+        .question, .answer { margin: 10px 0; }
+        .error { color: red; }
+    </style>
 </head>
 <body>
-$END$
+<h1>Knowledge Assistant</h1>
+
+<!-- Form to submit question -->
+<form th:action="@{/ask}" method="post">
+    <input type="text" name="question" placeholder="Enter your question" required
+           th:value="${question}" />
+    <button type="submit">Ask</button>
+</form>
+
+<!-- Show result if answer is available -->
+<div class="result" th:if="${answer != null}">
+    <div class="question">
+        <strong>Your Question:</strong>
+        <span th:text="${question}"></span>
+    </div>
+    <div class="answer" th:classappend="${answer.startsWith('Error') ? 'error' : ''}">
+        <strong>Answer / Status:</strong>
+        <span th:text="${answer}"></span>
+    </div>
+</div>
 </body>
 </html>
